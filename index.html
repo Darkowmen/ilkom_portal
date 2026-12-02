@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Layanan Kampus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#beranda" class="brand" data-view="beranda">Portal Layanan Kampus</a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#beranda" class="nav-link active" data-view="beranda">Beranda</a>
+        <a href="#perpustakaan" class="nav-link" data-view="perpustakaan">Perpustakaan</a>
+        <a href="#pengaduan" class="nav-link" data-view="pengaduan">Pengaduan</a>
+        <a href="#pengumuman" class="nav-link" data-view="pengumuman">Pengumuman</a>
+        <button type="button" class="btn btn-primary btn-login" id="openLoginBtn">
+          Masuk
+        </button>
+        <div class="user-pill hidden" id="userPill">
+          <span class="user-avatar" id="userAvatar">M</span>
+          <span class="user-name" id="userName">Mahasiswa</span>
+          <button type="button" class="btn-logout" id="logoutBtn" title="Keluar">Keluar</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW: BERANDA -->
+    <section id="view-beranda" class="view-section active">
+      <div class="container hero-container">
+        <div class="hero-grid">
+          <!-- Left Column -->
+          <div class="hero-content">
+            <span class="badge-pill">Satu portal terpadu</span>
+            <h1 class="hero-title">
+              Perpustakaan,<br />
+              pengaduan, dan<br />
+              pengumuman kampus<br />
+              dalam satu tempat
+            </h1>
+
+            <form class="hero-search" id="heroSearchForm" role="search">
+              <input
+                type="text"
+                id="heroSearchInput"
+                class="search-input"
+                placeholder="Cari judul, penulis, atau kategori"
+                aria-label="Cari judul, penulis, atau kategori"
+              />
+              <button type="submit" class="btn btn-primary btn-search">Cari</button>
+            </form>
+          </div>
+
+          <!-- Right Column: Important Announcement -->
+          <div class="hero-alert-wrap">
+            <article class="alert-card" id="heroAlertCard">
+              <div class="alert-header-row">
+                <span class="alert-tag" id="heroAlertTag">PENTING!!!</span>
+                <span class="read-badge hidden" id="heroReadBadge">Sudah dibaca</span>
+              </div>
+              <h2 class="alert-title">PENGUMUMAN : UAS SEGERA DIMULAI!!</h2>
+              <p class="alert-desc">[UAS akan dimulai dari tanggal 07 - 18 Desember]</p>
+              <div class="alert-actions">
+                <button type="button" class="btn btn-amber" id="heroMarkReadBtn">
+                  Tandai sudah dibaca
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 3 Feature Cards -->
+        <div class="features-grid">
+          <!-- Card 1: Perpustakaan Digital -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Perpustakaan Digital</h3>
+            <p class="feature-desc">
+              E-book, jurnal, dan artikel ilmiah dengan pencarian judul, penulis, atau kategori.
+            </p>
+            <button type="button" class="btn btn-primary feature-btn" data-view="perpustakaan">
+              Buka perpustakaan
+            </button>
+          </article>
+
+          <!-- Card 2: Layanan Pengaduan -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Layanan Pengaduan</h3>
+            <p class="feature-desc">
+              Laporkan fasilitas rusak dan pantau status penanganannya sampai selesai.
+            </p>
+            <button type="button" class="btn btn-primary feature-btn" data-view="pengaduan">
+              Buat pengaduan
+            </button>
+          </article>
+
+          <!-- Card 3: Pengumuman -->
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Pengumuman</h3>
+            <p class="feature-desc">
+              Satu sumber resmi untuk jadwal, ujian, dan kegiatan, lengkap dengan penanda sudah dibaca.
+            </p>
+            <button type="button" class="btn btn-primary feature-btn" data-view="pengumuman">
+              Lihat pengumuman
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: PERPUSTAKAAN DIGITAL -->
+    <section id="view-perpustakaan" class="view-section">
+      <div class="container subpage-container">
+        <div class="page-head">
+          <h2 class="page-title">Perpustakaan Digital</h2>
+          <p class="page-subtitle">Cari dan baca koleksi kapan saja, di mana saja.</p>
+        </div>
+
+        <form class="lib-search-bar" id="libSearchForm" role="search">
+          <input
+            type="text"
+            id="libSearchInput"
+            class="search-input"
+            placeholder="Cari judul, penulis, atau kategori"
+            aria-label="Cari judul, penulis, atau kategori"
+          />
+          <button type="submit" class="btn btn-primary btn-search">Cari</button>
+        </form>
+
+        <div class="lib-layout">
+          <!-- Sidebar Filter -->
+          <aside class="lib-sidebar" aria-label="Filter koleksi">
+            <div class="filter-group">
+              <h3 class="filter-heading">Jenis koleksi</h3>
+              <label class="checkbox-row">
+                <input type="checkbox" class="lib-type-cb" value="E-book" checked />
+                <span>E-book</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" class="lib-type-cb" value="Jurnal" />
+                <span>Jurnal</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" class="lib-type-cb" value="Artikel ilmiah" />
+                <span>Artikel ilmiah</span>
+              </label>
+            </div>
+
+            <div class="filter-group">
+              <h3 class="filter-heading">Kategori</h3>
+              <label class="checkbox-row">
+                <input type="checkbox" class="lib-cat-cb" value="Ilmu Komputer" />
+                <span>Ilmu Komputer</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" class="lib-cat-cb" value="Sistem Informasi" />
+                <span>Sistem Informasi</span>
+              </label>
+            </div>
+          </aside>
+
+          <!-- 3-Column Catalog Grid -->
+          <div class="catalog-grid" id="catalogGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: LAYANAN PENGADUAN FASILITAS -->
+    <section id="view-pengaduan" class="view-section">
+      <div class="container subpage-container">
+        <div class="page-head">
+          <h2 class="page-title">Layanan Pengaduan Fasilitas</h2>
+          <p class="page-subtitle">Laporkan masalah sarana dan prasarana, lalu pantau penanganannya.</p>
+        </div>
+
+        <div class="complaint-layout">
+          <!-- Left Card: Buat Laporan -->
+          <form class="panel-card" id="complaintForm">
+            <h3 class="panel-title">Buat Laporan</h3>
+
+            <div class="form-group">
+              <label for="complaintCategory">Kategori</label>
+              <select id="complaintCategory" class="form-control" required>
+                <option value="Fasilitas kelas">Fasilitas kelas</option>
+                <option value="Laboratorium">Laboratorium</option>
+                <option value="Jaringan & Wi-Fi">Jaringan &amp; Wi-Fi</option>
+                <option value="Sanitasi & Kebersihan">Sanitasi &amp; Kebersihan</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="complaintLocation">Lokasi</label>
+              <input
+                type="text"
+                id="complaintLocation"
+                class="form-control"
+                placeholder="Contoh: [gedung / ruang]"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="complaintDesc">Deskripsi masalah</label>
+              <textarea
+                id="complaintDesc"
+                class="form-control"
+                rows="4"
+                placeholder="Jelaskan kerusakan atau keluhan"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="complaintPhoto">Foto bukti (opsional)</label>
+              <div class="file-input-box">
+                <input type="file" id="complaintPhoto" accept="image/*" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Kirim laporan</button>
+          </form>
+
+          <!-- Right Card: Status Laporan -->
+          <div class="panel-card">
+            <h3 class="panel-title">Status Laporan</h3>
+
+            <form class="track-form" id="trackForm">
+              <label for="trackInput" class="track-label">Nomor Laporan</label>
+              <div class="track-row">
+                <input
+                  type="text"
+                  id="trackInput"
+                  class="form-control"
+                  placeholder="Contoh: LP-2026-001"
+                />
+                <button type="submit" class="btn btn-primary btn-track">Lacak</button>
+              </div>
+            </form>
+
+            <div class="timeline" id="complaintTimeline"></div>
+
+            <div class="quick-reports" id="quickReports">
+              <span class="quick-label">Laporan tersimpan:</span>
+              <div class="quick-pills" id="quickReportPills"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: PENGUMUMAN -->
+    <section id="view-pengumuman" class="view-section">
+      <div class="container subpage-container">
+        <div class="page-head">
+          <h2 class="page-title">Pengumuman</h2>
+        </div>
+
+        <!-- Full-width Important Banner -->
+        <article class="alert-card alert-card-full" id="annBannerCard">
+          <div class="alert-header-row">
+            <span class="alert-tag">PENGUMUMAN!!</span>
+            <span class="read-badge hidden" id="annBannerReadBadge">Sudah dibaca</span>
+          </div>
+          <h3 class="alert-title">PENGUMUMAN : UAS SEGERA DIMULAI!!</h3>
+          <p class="alert-desc">[UAS akan dimulai dari tanggal 07 - 18 Desember 2026]</p>
+          <div class="alert-actions">
+            <button type="button" class="btn btn-amber" id="annBannerMarkReadBtn">
+              Tandai sudah dibaca
+            </button>
+          </div>
+        </article>
+
+        <!-- Category Filter Pills -->
+        <div class="ann-filter-row" id="annFilterChips">
+          <button type="button" class="ann-pill active" data-category="Semua">Semua</button>
+          <button type="button" class="ann-pill" data-category="Jadwal kuliah">Jadwal kuliah</button>
+          <button type="button" class="ann-pill" data-category="Ujian">Ujian</button>
+          <button type="button" class="ann-pill" data-category="Kegiatan">Kegiatan</button>
+          <button type="button" class="ann-pill" data-category="Tugas">Tugas</button>
+        </div>
+
+        <!-- Announcement List -->
+        <div class="announcement-list" id="announcementList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Masuk -->
+  <div class="modal-backdrop hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="loginModalTitle">Masuk ke Portal Kampus</h3>
+        <button type="button" class="modal-close" id="closeLoginBtn" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginIdentifier">NIM / Email Kampus</label>
+          <input
+            type="text"
+            id="loginIdentifier"
+            class="form-control"
+            placeholder="Contoh: 230101045 atau nama@uinrms.ac.id"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Kata Sandi</label>
+          <input
+            type="password"
+            id="loginPassword"
+            class="form-control"
+            placeholder="Masukkan kata sandi"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Masuk</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Baca Online Koleksi Perpustakaan -->
+  <div class="modal-backdrop hidden" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="badge-pill" id="bookModalCategory">E-book</span>
+        <button type="button" class="modal-close" id="closeBookBtn" aria-label="Tutup">&times;</button>
+      </div>
+      <h3 id="bookModalTitle" class="modal-book-title"></h3>
+      <p id="bookModalAuthor" class="modal-book-author"></p>
+      <p id="bookModalSummary" class="modal-book-summary"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="readBookActionBtn">Mulai Membaca</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
